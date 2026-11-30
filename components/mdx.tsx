@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 import { shopLink, storeLabel, type Store } from "@/lib/affiliate";
 
 // Components that posts can use inside .mdx files.
@@ -10,14 +11,22 @@ type ProductProps = {
   store: Store;
   query?: string; // search query until you pick an exact product
   href?: string; // exact product URL (preferred once you're approved)
+  image?: string; // product photo, e.g. /images/products/<product-slug>/main.jpg
   clickref?: string; // filled in automatically per post, see PostBody
 };
 
-export function Product({ name, note, store, query, href, clickref }: ProductProps) {
+export function Product({ name, note, store, query, href, image, clickref }: ProductProps) {
   const url = shopLink({ store, href, query: query ?? name, clickref });
   return (
-    <div className="not-prose flex flex-col justify-between gap-4 rounded-xl border border-sand bg-white/70 p-5">
-      <div>
+    <div className="not-prose flex flex-col justify-between gap-4 overflow-hidden rounded-xl border border-sand bg-white/70">
+      {image ? (
+        <a href={url} target="_blank" rel="sponsored nofollow noopener" className="block bg-white">
+          <div className="relative aspect-square">
+            <Image src={image} alt={name} fill sizes="(min-width: 640px) 360px, 90vw" className="object-contain p-3" />
+          </div>
+        </a>
+      ) : null}
+      <div className={image ? "px-5" : "px-5 pt-5"}>
         <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-sage">Find it on {storeLabel[store]}</p>
         <p className="mt-1 font-serif text-xl font-semibold leading-snug text-olive">{name}</p>
         <p className="mt-2 text-sm leading-relaxed text-muted">{note}</p>
@@ -26,7 +35,7 @@ export function Product({ name, note, store, query, href, clickref }: ProductPro
         href={url}
         target="_blank"
         rel="sponsored nofollow noopener"
-        className="inline-flex w-fit items-center gap-2 rounded-full bg-olive px-4 py-2 text-sm font-medium text-cream hover:bg-wood"
+        className="mx-5 mb-5 inline-flex w-fit items-center gap-2 rounded-full bg-olive px-4 py-2 text-sm font-medium text-cream hover:bg-wood"
       >
         Shop on {storeLabel[store]} <span aria-hidden>↗</span>
       </a>

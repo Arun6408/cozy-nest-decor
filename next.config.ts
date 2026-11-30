@@ -12,6 +12,10 @@ const nextConfig: NextConfig = {
   },
   // Posts and pin assets are read from disk at build time. These lines make
   // sure Vercel also ships them with any server function that might need them.
+  // Let ChatGPT/Gemini tabs fetch our images (product photo as pin input)
+  async headers() {
+    return [{ source: "/images/:path*", headers: [{ key: "Access-Control-Allow-Origin", value: "*" }] }];
+  },
   outputFileTracingIncludes: {
     "/pin/**": ["./assets/**/*", "./content/**/*"],
     "/ideas/**": ["./content/**/*"],
