@@ -18,9 +18,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     const removed = [
       "amazon-home-decor-finds-that-look-expensive", "boho-bedroom-decor-ideas", "christmas-living-room-decor-ideas",
-      "christmas-tree-ideas-2026", "cozy-living-room-ideas-on-a-budget", "cozy-winter-bedroom-ideas",
-      "handmade-wall-decor-ideas", "modern-farmhouse-living-room-ideas", "ralph-lauren-inspired-christmas-tree",
-      "renter-friendly-decor-ideas", "small-apartment-decor-ideas", "small-entryway-decor-ideas",
+      "cozy-living-room-ideas-on-a-budget", "cozy-winter-bedroom-ideas",
+      "handmade-wall-decor-ideas", "modern-farmhouse-living-room-ideas", "renter-friendly-decor-ideas", "small-apartment-decor-ideas", "small-entryway-decor-ideas",
     ];
     return removed.map((slug) => ({ source: `/ideas/${slug}`, destination: "/", permanent: false }));
   },
